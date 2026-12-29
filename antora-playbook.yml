@@ -1,0 +1,27 @@
+site:
+  title: Документация проекта
+  url: https://yurgen007.github.io/my-docs-playbook
+  start_page: my-docs:ROOT:index.adoc
+
+content:
+  sources:
+  - url: https://github.com/yurgen007/my-docs-content.git
+    branches: main
+
+ui:
+  bundle:
+    url: https://gitlab.com/antora/antora-ui-default/-/jobs/artifacts/HEAD/raw/build/ui-bundle.zip?job=bundle-stable
+    snapshot: true
+
+  # supplemental_files: GitHub Pages по умолчанию обрабатывает сайт через Jekyll,
+  # который УДАЛЯЕТ файлы и папки, начинающиеся с "_".
+  # Antora кладёт UI-ресурсы в "_" — без .nojekyll сайт останется без стилей.
+  supplemental_files:
+  - path: ui.yml
+    contents: |
+      static_files:
+      - .nojekyll
+  - path: .nojekyll
+
+output:
+  dir: build/site
